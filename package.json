@@ -7,9 +7,11 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "mastra dev",
+    "dev": "DATA_DIR=$PWD/data mastra dev",
     "build": "mastra build",
-    "start": "mastra start"
+    "start": "node --env-file-if-exists=.env .mastra/output/index.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
@@ -20,8 +22,10 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "happy-dom": "^21.0.4",
     "mastra": "1.43.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
-  }
+  },
+  "description": "A Mastra agent that qualifies inbound B2B leads, enriches them, drafts follow-ups and waits for human approval before dispatching a signed CRM webhook."
 }

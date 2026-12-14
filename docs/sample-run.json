@@ -1,0 +1,755 @@
+{
+  "_meta": {
+    "description": "Real end-to-end run captured from GET /leads/:id on a local server (mastra build output, real Claude models). Contact is fictional; company website and DNS facts were fetched live. Follow-up sending was SIMULATED; FOLLOWUP_DAY_MS=20000 compressed the 0/3/7-day schedule for the demo.",
+    "capturedAt": "2026-12-14T23:29:32.103Z",
+    "intake": "POST /webhooks/lead (flat JSON)",
+    "approval": "POST /leads/:id/approve with decision=edit (touch 1 rewritten)"
+  },
+  "lead": {
+    "id": "lead_90abd0c3c1674bfbbe53",
+    "runId": "ba35f857-31e2-4456-af83-2f268fdca72b",
+    "createdAt": "2026-12-14T23:25:59.691Z",
+    "updatedAt": "2026-12-14T23:26:32.480Z",
+    "status": "completed",
+    "source": "landing-page",
+    "name": "Jordan Ellis",
+    "email": "jordan.ellis@posthog.com",
+    "company": "PostHog",
+    "score": 92,
+    "tier": "hot",
+    "error": null,
+    "lead": {
+      "name": "Jordan Ellis",
+      "firstName": "Jordan",
+      "email": "jordan.ellis@posthog.com",
+      "emailDomain": "posthog.com",
+      "isFreeEmail": false,
+      "company": "PostHog",
+      "title": "Head of Growth",
+      "website": "https://posthog.com/",
+      "websiteDomain": "posthog.com",
+      "message": "We are launching an enterprise tier next quarter and need outbound + paid LinkedIn to book ~40 qualified demos a month. Budget is approved; we would like to start in January. Can we talk this week?",
+      "source": "landing-page"
+    },
+    "enrichment": {
+      "website": {
+        "status": "ok",
+        "url": "https://posthog.com/",
+        "finalUrl": "https://posthog.com/",
+        "httpStatus": 200,
+        "title": "PostHog – Your product’s context layer",
+        "description": "PostHog automatically diagnoses problems, fixes bugs, and generates pull requests – all without you having to prompt it.",
+        "headings": [
+          "Your product's context layer",
+          "Set upPostHogPostHogfor free",
+          "What can I help you with?",
+          "Ask PostHog anything",
+          "Give agents product context",
+          "Install the PostHog MCP",
+          "We're here to help make your product self-driving",
+          "So how did we get here?",
+          "Why we're different",
+          "We just do the right thing",
+          "Transparency >>",
+          "Everything in one place"
+        ],
+        "textExcerpt": "ProductsPricingDocsCommunityCompanyMoreGet started – freeHomeMCPSelf-drivingPricingDocsDemoTalk to a humanAbout usChangelogCompany handbookStoreCareersTrashHomeMCPSelf-drivingPricingDocsDemoTalk to a humanAbout usChangelogCompany handbookStoreCareersTrashYour product's context layerPostHog ingests and stores your analytics, errors, replays, and business data so you and your agents can query and act on it.Join 500,000+ teams already shipping with PostHog.Set upfor free97% of users pay us $0No credit card requiredSetup wizard installs PostHog for youGet startedInstall with AIHappier in the terminal? Skip the browser:npx -y @posthog/wizard@latestAsk PostHog anythingGive agents product contextShip with PostHogIllustrative demo: PostHog AI investigates falling paid conversion using Google Ads traffic, PostHog funnels, Stripe payments, and GitHub changes. It finds an extra required field at mobile checkout and recommends testing a shorter checkout. All findings are sample data.What can I help you with? Add context Describe the task in detail... Auto Default · Claude Sonnet 5.5 High CodingProduct analyticsSQLSession replaySDK setupFeature flagsExperimentsSurveysDocs PostHog AISample dataWhy are signups growing, but paid conversions falling?I’ll trace the path from ad click to paying customer.Google AdsCompare campaign trafficPostHogAnalyze the signup → payment funnelStripeCheck payments and declinesGitHubReview recent checkout changesThe drop starts before payment.A new required field is losing customers at mobile checkout. Test a shorter mobile checkout.Ask PostHog anythingPostHog is the single place to ingest, store, and query your product and company data. Analytics, replays, errors, and logs, stitched together on-the-fly to answer any question you have.Pipe in third party data from 1,500+ sources for a more complete picture.Get started - freeProduct AnalyticsSession ReplayError TrackingWeb AnalyticsFeature FlagsExperimentsSurveysWarehouseCDPWorkflowsLogsAI ObservabilityEndpointsInboxTracingHeatmapsReplay VisionNo-code A/B Testingand moreProduct Analytics, Session Replay, Error Tracking, Feature Flags, Experiments, Warehouse flow into your agents.Product AnalyticsSession ReplayError TrackingFeature FlagsExperimentsWarehouseYour agentsGive agents product contextQuery product data from your editor instead of context-switching to a browser. Do everything from one-off analytics to launching new features - no new UI needed.Install the PostHog MCPnpx @posthog/wizard\n\n[About page] ProductsPricingDocsCommunityCompanyMoreGet started – freeHomeMCPSelf-drivingPricingDocsDemoTalk to a humanAbout usChangelogCompany handbookStoreCareersTrashHomeMCPSelf-drivingPricingDocsDemoTalk to a humanAbout usChangelogCompany handbookStoreCareersTrashFrom the desk ofFrom the desk ofJames HawkinsCo-founderjames406There are other AI companies, but they not like us We're here to help make your product self-drivingLiterally every piece of software that a product engineer needs.This includes agents and tools for building products, talking to customers, and making sense of all your customer data.PostHog is a single platform for people who build things.Explore product suiteSo how did we get here?James HawkinsCo-CEOTim GlaserCo-CEOPostHog was hatched in Y Combinator's W20 batch.We launched on Hacker News with our MVP in 2020 – just 4 weeks after we started writing code. The response was overwhelmingly positive.Since then, we've grown far beyond analytics – into an entire product & data toolkit – used by 500,000+ teams.But our approach to building PostHog is very different.Read our storyWhy we're differentWe're building the company we've always wanted to work for. This means rejecting a",
+        "socialLinks": [
+          "https://x.com/james406",
+          "https://github.com/posthog/posthog"
+        ],
+        "techHints": [
+          "HubSpot",
+          "Salesforce / Pardot"
+        ],
+        "contactEmails": [],
+        "pagesRead": [
+          "https://posthog.com/",
+          "https://posthog.com/about"
+        ]
+      },
+      "domain": {
+        "emailDomain": "posthog.com",
+        "mxRecords": [
+          "aspmx.l.google.com",
+          "alt1.aspmx.l.google.com",
+          "alt2.aspmx.l.google.com",
+          "alt3.aspmx.l.google.com",
+          "alt4.aspmx.l.google.com"
+        ],
+        "emailProvider": "Google Workspace",
+        "acceptsEmail": true,
+        "isFreeEmail": false,
+        "matchesWebsite": true,
+        "spfIncludes": [
+          "_spf.google.com",
+          "mail.zendesk.com",
+          "servers.mcsv.net",
+          "spf.mandrillapp.com",
+          "amazonses.com",
+          "mailgun.org"
+        ],
+        "sendingTools": [
+          "Zendesk",
+          "Mailchimp",
+          "Amazon SES",
+          "Mailgun"
+        ]
+      }
+    },
+    "qualification": {
+      "score": 92,
+      "tier": "hot",
+      "companySummary": "PostHog is a product and data platform (analytics, session replay, error tracking, feature flags, experiments, warehouse) used by 500,000+ teams, aimed at product engineers. It came out of Y Combinator W20 and offers a free tier alongside paid plans. The site shows a Demo / Talk to a human motion and a pricing page.",
+      "icpFitReasons": [
+        "B2B SaaS selling to product and engineering teams, which fits the ICP's SaaS vertical",
+        "Message describes an enterprise tier launch, which implies a sales-led motion with demos and larger deal values",
+        "Site has a Demo and Talk to a human CTA, so a sales motion exists",
+        "HubSpot and Salesforce/Pardot detected on site, showing marketing and CRM maturity",
+        "Contact is Head of Growth, a relevant decision-maker/influencer title",
+        "Company is almost certainly within or near the 10-1,000 employee range, though headcount is not stated in the evidence"
+      ],
+      "buyingSignals": [
+        "Message asks for outbound + paid LinkedIn services, which matches Northwind's offering",
+        "Target of ~40 qualified demos a month is specific and pipeline-focused",
+        "Enterprise tier launching next quarter, so a new-market/launch trigger",
+        "Says budget is approved and wants to start in January",
+        "Asked to talk this week",
+        "Corporate email on posthog.com matching the website domain",
+        "Careers page and active marketing stack (Mailchimp, Zendesk, HubSpot, Salesforce/Pardot)"
+      ],
+      "redFlags": [
+        "Product-led company with a free tier (97% of users pay $0), so the sales team may be small or the company may already handle outbound in-house",
+        "Strong brand and large user base suggest they may already have agencies or an internal growth team",
+        "Employee count not confirmed in the evidence; may exceed the 1,000 upper range",
+        "Lead's title and authority over budget are not verified beyond the message"
+      ],
+      "missingInfo": [
+        "Who owns the budget and who signs off on an agency contract",
+        "Budget amount and how it splits between outbound and paid LinkedIn",
+        "Current outbound team, SDR headcount and any existing agencies",
+        "Enterprise ICP: target titles, company sizes, regions and expected deal size",
+        "Definition of a qualified demo and current demo-to-close rates",
+        "Timeline: whether January is a hard start and what the pilot scope should be",
+        "Current tooling: CRM of record, sequencing tools and LinkedIn ad history"
+      ],
+      "recommendedNextAction": "Book a 30-minute discovery call with Jordan this week to confirm budget, enterprise ICP and the ~40 demos/month target, then propose a January outbound + LinkedIn Ads pilot."
+    },
+    "drafts": {
+      "crmNote": "Hot lead (92): Jordan Ellis, Head of Growth, PostHog. Budget approved, wants ~40 qualified demos/mo via outbound + LinkedIn, Jan start. 3-touch sequence drafted; push discovery call this week.",
+      "emails": [
+        {
+          "touch": 1,
+          "dayOffset": 0,
+          "subject": "Outbound and LinkedIn for PostHog's enterprise launch",
+          "body": "Hi Jordan,\n\nThanks for reaching out. Yes, we can help you book qualified demos through outbound and paid LinkedIn, and we can start planning for a January start.\n\nYou mentioned an enterprise tier launching next quarter. Launches like that depend on getting the right product engineering and data leaders into conversations early, and that is where we would focus: enterprise ICP, targeted outbound sequences and LinkedIn ads that speak to that buyer.\n\nTo make the ~40 qualified demos a month target concrete, I'd suggest a 30-minute discovery call this week. We would confirm the enterprise ICP, what counts as a qualified demo for your team, and the pilot scope for January. Would Thursday or Friday work for you?\n\n— The Northwind Growth team"
+        },
+        {
+          "touch": 2,
+          "dayOffset": 3,
+          "subject": "A quick idea for your enterprise demo funnel",
+          "body": "Hi Jordan,\n\nFollowing up on my note from earlier this week. One idea that could help before January: before we launch outbound at volume, we can run a short message test with a small set of enterprise accounts. We would compare two or three angles, such as the context layer for product teams versus the agent workflow angle, and measure reply and meeting rates.\n\nThat gives you early evidence on which message books demos, so the January pilot starts with proven copy and a clear qualified-demo definition.\n\nIf useful, I can outline how that test would work on a 30-minute call this week.\n\n— The Northwind Growth team"
+        },
+        {
+          "touch": 3,
+          "dayOffset": 7,
+          "subject": "Closing the loop on demo pipeline",
+          "body": "Hi Jordan,\n\nI haven't heard back, so I'll close the loop for now. If planning for the enterprise launch and a January pilot is still on your list, reply with a good time and we can talk. If the timing has changed, just let me know and I'll stop following up.\n\n— The Northwind Growth team"
+        }
+      ]
+    },
+    "approval": {
+      "decision": "edit",
+      "requiredHuman": true,
+      "policy": "Hot lead: a human must approve before anything is sent.",
+      "reviewer": "Luis",
+      "note": "Tightened touch 1",
+      "emails": [
+        {
+          "touch": 1,
+          "dayOffset": 0,
+          "subject": "PostHog enterprise launch: outbound + LinkedIn pilot",
+          "body": "Hi Jordan,\n\nThanks for reaching out — yes, we can help you book qualified enterprise demos with outbound and paid LinkedIn, starting in January.\n\nCould we do 30 minutes this Thursday or Friday to confirm the enterprise ICP and what counts as a qualified demo?\n\n— The Northwind Growth team"
+        },
+        {
+          "touch": 2,
+          "dayOffset": 3,
+          "subject": "A quick idea for your enterprise demo funnel",
+          "body": "Hi Jordan,\n\nFollowing up on my note from earlier this week. One idea that could help before January: before we launch outbound at volume, we can run a short message test with a small set of enterprise accounts. We would compare two or three angles, such as the context layer for product teams versus the agent workflow angle, and measure reply and meeting rates.\n\nThat gives you early evidence on which message books demos, so the January pilot starts with proven copy and a clear qualified-demo definition.\n\nIf useful, I can outline how that test would work on a 30-minute call this week.\n\n— The Northwind Growth team"
+        },
+        {
+          "touch": 3,
+          "dayOffset": 7,
+          "subject": "Closing the loop on demo pipeline",
+          "body": "Hi Jordan,\n\nI haven't heard back, so I'll close the loop for now. If planning for the enterprise launch and a January pilot is still on your list, reply with a good time and we can talk. If the timing has changed, just let me know and I'll stop following up.\n\n— The Northwind Growth team"
+        }
+      ],
+      "crmNote": "Hot lead (92): Jordan Ellis, Head of Growth, PostHog. Budget approved, wants ~40 qualified demos/mo via outbound + LinkedIn, Jan start. 3-touch sequence drafted; push discovery call this week."
+    },
+    "dispatch": {
+      "leadId": "lead_90abd0c3c1674bfbbe53",
+      "decision": "edit",
+      "crm": {
+        "status": "delivered",
+        "target": "builtin",
+        "responseStatus": 201,
+        "attempts": 1
+      },
+      "followups": [
+        {
+          "touch": 1,
+          "dueAt": "2026-12-14T23:26:32.449Z",
+          "status": "scheduled"
+        },
+        {
+          "touch": 2,
+          "dueAt": "2026-12-14T23:27:32.449Z",
+          "status": "scheduled"
+        },
+        {
+          "touch": 3,
+          "dueAt": "2026-12-14T23:28:52.449Z",
+          "status": "scheduled"
+        }
+      ]
+    },
+    "usage": [
+      {
+        "step": "qualify",
+        "model": "anthropic/claude-sonnet-5-5",
+        "inputTokens": 3406,
+        "outputTokens": 893,
+        "durationMs": 7694
+      },
+      {
+        "step": "draft-followups",
+        "model": "anthropic/claude-haiku-5-5",
+        "inputTokens": 3483,
+        "outputTokens": 800,
+        "durationMs": 5407
+      }
+    ]
+  },
+  "runStatus": "success",
+  "usage": {
+    "calls": [
+      {
+        "step": "qualify",
+        "model": "anthropic/claude-sonnet-5-5",
+        "inputTokens": 3406,
+        "outputTokens": 893,
+        "durationMs": 7694
+      },
+      {
+        "step": "draft-followups",
+        "model": "anthropic/claude-haiku-5-5",
+        "inputTokens": 3483,
+        "outputTokens": 800,
+        "durationMs": 5407
+      }
+    ],
+    "inputTokens": 6889,
+    "outputTokens": 1693,
+    "estimatedCostUsd": 0.01649
+  },
+  "events": [
+    {
+      "id": 10,
+      "ts": "2026-12-14T23:25:59.704Z",
+      "step": "webhook",
+      "type": "info",
+      "durationMs": null,
+      "data": {
+        "message": "Lead received from landing-page"
+      }
+    },
+    {
+      "id": 11,
+      "ts": "2026-12-14T23:25:59.752Z",
+      "step": "intake",
+      "type": "started",
+      "durationMs": null,
+      "data": null
+    },
+    {
+      "id": 12,
+      "ts": "2026-12-14T23:25:59.774Z",
+      "step": "intake",
+      "type": "completed",
+      "durationMs": 22,
+      "data": {
+        "lead": {
+          "name": "Jordan Ellis",
+          "firstName": "Jordan",
+          "email": "jordan.ellis@posthog.com",
+          "emailDomain": "posthog.com",
+          "isFreeEmail": false,
+          "company": "PostHog",
+          "title": "Head of Growth",
+          "website": "https://posthog.com/",
+          "websiteDomain": "posthog.com",
+          "message": "We are launching an enterprise tier next quarter and need outbound + paid LinkedIn to book ~40 qualified demos a month. Budget is approved; we would like to start in January. Can we talk this week?",
+          "source": "landing-page"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "ts": "2026-12-14T23:25:59.788Z",
+      "step": "enrich",
+      "type": "started",
+      "durationMs": null,
+      "data": null
+    },
+    {
+      "id": 14,
+      "ts": "2026-12-14T23:26:00.904Z",
+      "step": "enrich",
+      "type": "completed",
+      "durationMs": 1116,
+      "data": {
+        "website": {
+          "status": "ok",
+          "title": "PostHog – Your product’s context layer",
+          "pagesRead": [
+            "https://posthog.com/",
+            "https://posthog.com/about"
+          ],
+          "techHints": [
+            "HubSpot",
+            "Salesforce / Pardot"
+          ]
+        },
+        "domain": {
+          "emailProvider": "Google Workspace",
+          "matchesWebsite": true,
+          "sendingTools": [
+            "Zendesk",
+            "Mailchimp",
+            "Amazon SES",
+            "Mailgun"
+          ]
+        }
+      }
+    },
+    {
+      "id": 15,
+      "ts": "2026-12-14T23:26:00.918Z",
+      "step": "qualify",
+      "type": "started",
+      "durationMs": null,
+      "data": null
+    },
+    {
+      "id": 16,
+      "ts": "2026-12-14T23:26:09.949Z",
+      "step": "qualify",
+      "type": "completed",
+      "durationMs": 9031,
+      "data": {
+        "score": 92,
+        "tier": "hot",
+        "model": "anthropic/claude-sonnet-5-5"
+      }
+    },
+    {
+      "id": 17,
+      "ts": "2026-12-14T23:26:09.967Z",
+      "step": "draft-followups",
+      "type": "started",
+      "durationMs": null,
+      "data": null
+    },
+    {
+      "id": 18,
+      "ts": "2026-12-14T23:26:15.416Z",
+      "step": "draft-followups",
+      "type": "completed",
+      "durationMs": 5449,
+      "data": {
+        "subjects": [
+          "Outbound and LinkedIn for PostHog's enterprise launch",
+          "A quick idea for your enterprise demo funnel",
+          "Closing the loop on demo pipeline"
+        ],
+        "crmNote": "Hot lead (92): Jordan Ellis, Head of Growth, PostHog. Budget approved, wants ~40 qualified demos/mo via outbound + LinkedIn, Jan start. 3-touch sequence drafted; push discovery call this week.",
+        "model": "anthropic/claude-haiku-5-5"
+      }
+    },
+    {
+      "id": 19,
+      "ts": "2026-12-14T23:26:15.440Z",
+      "step": "approval",
+      "type": "suspended",
+      "durationMs": null,
+      "data": {
+        "policy": "Hot lead: a human must approve before anything is sent.",
+        "tier": "hot",
+        "score": 92
+      }
+    },
+    {
+      "id": 20,
+      "ts": "2026-12-14T23:26:32.412Z",
+      "step": "approval",
+      "type": "resumed",
+      "durationMs": null,
+      "data": {
+        "decision": "edit",
+        "edited": true
+      }
+    },
+    {
+      "id": 21,
+      "ts": "2026-12-14T23:26:32.419Z",
+      "step": "approval",
+      "type": "completed",
+      "durationMs": 16982,
+      "data": {
+        "decision": "edit",
+        "policy": "Hot lead: a human must approve before anything is sent.",
+        "note": "Tightened touch 1"
+      }
+    },
+    {
+      "id": 22,
+      "ts": "2026-12-14T23:26:32.441Z",
+      "step": "dispatch",
+      "type": "started",
+      "durationMs": null,
+      "data": null
+    },
+    {
+      "id": 23,
+      "ts": "2026-12-14T23:26:32.488Z",
+      "step": "dispatch",
+      "type": "completed",
+      "durationMs": 47,
+      "data": {
+        "leadId": "lead_90abd0c3c1674bfbbe53",
+        "decision": "edit",
+        "crm": {
+          "status": "delivered",
+          "target": "builtin",
+          "responseStatus": 201,
+          "attempts": 1
+        },
+        "followups": [
+          {
+            "touch": 1,
+            "dueAt": "2026-12-14T23:26:32.449Z",
+            "status": "scheduled"
+          },
+          {
+            "touch": 2,
+            "dueAt": "2026-12-14T23:27:32.449Z",
+            "status": "scheduled"
+          },
+          {
+            "touch": 3,
+            "dueAt": "2026-12-14T23:28:52.449Z",
+            "status": "scheduled"
+          }
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "ts": "2026-12-14T23:26:34.024Z",
+      "step": "followups",
+      "type": "info",
+      "durationMs": null,
+      "data": {
+        "touch": 1,
+        "delivery": "simulated",
+        "message": "Touch 1 marked sent (SIMULATED — no email left the server)"
+      }
+    },
+    {
+      "id": 39,
+      "ts": "2026-12-14T23:27:34.059Z",
+      "step": "followups",
+      "type": "info",
+      "durationMs": null,
+      "data": {
+        "touch": 2,
+        "delivery": "simulated",
+        "message": "Touch 2 marked sent (SIMULATED — no email left the server)"
+      }
+    },
+    {
+      "id": 40,
+      "ts": "2026-12-14T23:28:55.108Z",
+      "step": "followups",
+      "type": "info",
+      "durationMs": null,
+      "data": {
+        "touch": 3,
+        "delivery": "simulated",
+        "message": "Touch 3 marked sent (SIMULATED — no email left the server)"
+      }
+    }
+  ],
+  "outbox": [
+    {
+      "id": "043107d9-9431-4a79-9d11-3df4478f9b6e",
+      "leadId": "lead_90abd0c3c1674bfbbe53",
+      "target": "builtin",
+      "url": "/crm/inbox (built-in demo CRM)",
+      "payload": {
+        "event": "lead.qualified",
+        "version": 1,
+        "leadId": "lead_90abd0c3c1674bfbbe53",
+        "occurredAt": "2026-12-14T23:26:32.456Z",
+        "lead": {
+          "name": "Jordan Ellis",
+          "email": "jordan.ellis@posthog.com",
+          "company": "PostHog",
+          "title": "Head of Growth",
+          "website": "https://posthog.com/",
+          "source": "landing-page",
+          "message": "We are launching an enterprise tier next quarter and need outbound + paid LinkedIn to book ~40 qualified demos a month. Budget is approved; we would like to start in January. Can we talk this week?"
+        },
+        "qualification": {
+          "score": 92,
+          "tier": "hot",
+          "summary": "PostHog is a product and data platform (analytics, session replay, error tracking, feature flags, experiments, warehouse) used by 500,000+ teams, aimed at product engineers. It came out of Y Combinator W20 and offers a free tier alongside paid plans. The site shows a Demo / Talk to a human motion and a pricing page.",
+          "icpFitReasons": [
+            "B2B SaaS selling to product and engineering teams, which fits the ICP's SaaS vertical",
+            "Message describes an enterprise tier launch, which implies a sales-led motion with demos and larger deal values",
+            "Site has a Demo and Talk to a human CTA, so a sales motion exists",
+            "HubSpot and Salesforce/Pardot detected on site, showing marketing and CRM maturity",
+            "Contact is Head of Growth, a relevant decision-maker/influencer title",
+            "Company is almost certainly within or near the 10-1,000 employee range, though headcount is not stated in the evidence"
+          ],
+          "buyingSignals": [
+            "Message asks for outbound + paid LinkedIn services, which matches Northwind's offering",
+            "Target of ~40 qualified demos a month is specific and pipeline-focused",
+            "Enterprise tier launching next quarter, so a new-market/launch trigger",
+            "Says budget is approved and wants to start in January",
+            "Asked to talk this week",
+            "Corporate email on posthog.com matching the website domain",
+            "Careers page and active marketing stack (Mailchimp, Zendesk, HubSpot, Salesforce/Pardot)"
+          ],
+          "redFlags": [
+            "Product-led company with a free tier (97% of users pay $0), so the sales team may be small or the company may already handle outbound in-house",
+            "Strong brand and large user base suggest they may already have agencies or an internal growth team",
+            "Employee count not confirmed in the evidence; may exceed the 1,000 upper range",
+            "Lead's title and authority over budget are not verified beyond the message"
+          ],
+          "missingInfo": [
+            "Who owns the budget and who signs off on an agency contract",
+            "Budget amount and how it splits between outbound and paid LinkedIn",
+            "Current outbound team, SDR headcount and any existing agencies",
+            "Enterprise ICP: target titles, company sizes, regions and expected deal size",
+            "Definition of a qualified demo and current demo-to-close rates",
+            "Timeline: whether January is a hard start and what the pilot scope should be",
+            "Current tooling: CRM of record, sequencing tools and LinkedIn ad history"
+          ],
+          "nextAction": "Book a 30-minute discovery call with Jordan this week to confirm budget, enterprise ICP and the ~40 demos/month target, then propose a January outbound + LinkedIn Ads pilot."
+        },
+        "enrichment": {
+          "websiteStatus": "ok",
+          "websiteTitle": "PostHog – Your product’s context layer",
+          "techStack": [
+            "HubSpot",
+            "Salesforce / Pardot"
+          ],
+          "socialLinks": [
+            "https://x.com/james406",
+            "https://github.com/posthog/posthog"
+          ],
+          "emailProvider": "Google Workspace",
+          "emailMatchesWebsite": true
+        },
+        "approval": {
+          "decision": "edit",
+          "reviewer": "Luis",
+          "policy": "Hot lead: a human must approve before anything is sent."
+        },
+        "crmNote": "Hot lead (92): Jordan Ellis, Head of Growth, PostHog. Budget approved, wants ~40 qualified demos/mo via outbound + LinkedIn, Jan start. 3-touch sequence drafted; push discovery call this week.",
+        "followups": [
+          {
+            "touch": 1,
+            "dueAt": "2026-12-14T23:26:32.449Z",
+            "subject": "PostHog enterprise launch: outbound + LinkedIn pilot"
+          },
+          {
+            "touch": 2,
+            "dueAt": "2026-12-14T23:27:32.449Z",
+            "subject": "A quick idea for your enterprise demo funnel"
+          },
+          {
+            "touch": 3,
+            "dueAt": "2026-12-14T23:28:52.449Z",
+            "subject": "Closing the loop on demo pipeline"
+          }
+        ]
+      },
+      "signature": "sha256=cc2e423165b2ced9dd7b1ad53d685eaa6c2a7d770fcfd5bb0c2fd23f1ea22142",
+      "signatureTimestamp": "1797290792",
+      "status": "delivered",
+      "attempts": [
+        {
+          "at": "2026-12-14T23:26:32.457Z",
+          "status": 201,
+          "durationMs": 14
+        }
+      ],
+      "responseStatus": 201,
+      "responseBody": "{\"received\":true,\"crmRecordId\":\"crm_1\",\"signatureVerified\":true}",
+      "createdAt": "2026-12-14T23:26:32.457Z",
+      "deliveredAt": "2026-12-14T23:26:32.471Z"
+    }
+  ],
+  "followups": [
+    {
+      "id": "99144919-4b39-437c-9c10-73f6b0bf5236",
+      "leadId": "lead_90abd0c3c1674bfbbe53",
+      "touch": 1,
+      "dayOffset": 0,
+      "dueAt": "2026-12-14T23:26:32.449Z",
+      "toEmail": "jordan.ellis@posthog.com",
+      "subject": "PostHog enterprise launch: outbound + LinkedIn pilot",
+      "body": "Hi Jordan,\n\nThanks for reaching out — yes, we can help you book qualified enterprise demos with outbound and paid LinkedIn, starting in January.\n\nCould we do 30 minutes this Thursday or Friday to confirm the enterprise ICP and what counts as a qualified demo?\n\n— The Northwind Growth team",
+      "status": "sent",
+      "delivery": "simulated",
+      "providerId": null,
+      "sentAt": "2026-12-14T23:26:34.017Z",
+      "error": null
+    },
+    {
+      "id": "99e92b3b-7df2-42cc-a217-a904ea52ae45",
+      "leadId": "lead_90abd0c3c1674bfbbe53",
+      "touch": 2,
+      "dayOffset": 3,
+      "dueAt": "2026-12-14T23:27:32.449Z",
+      "toEmail": "jordan.ellis@posthog.com",
+      "subject": "A quick idea for your enterprise demo funnel",
+      "body": "Hi Jordan,\n\nFollowing up on my note from earlier this week. One idea that could help before January: before we launch outbound at volume, we can run a short message test with a small set of enterprise accounts. We would compare two or three angles, such as the context layer for product teams versus the agent workflow angle, and measure reply and meeting rates.\n\nThat gives you early evidence on which message books demos, so the January pilot starts with proven copy and a clear qualified-demo definition.\n\nIf useful, I can outline how that test would work on a 30-minute call this week.\n\n— The Northwind Growth team",
+      "status": "sent",
+      "delivery": "simulated",
+      "providerId": null,
+      "sentAt": "2026-12-14T23:27:34.052Z",
+      "error": null
+    },
+    {
+      "id": "3808c2f1-751b-4459-b263-f485de325cf1",
+      "leadId": "lead_90abd0c3c1674bfbbe53",
+      "touch": 3,
+      "dayOffset": 7,
+      "dueAt": "2026-12-14T23:28:52.449Z",
+      "toEmail": "jordan.ellis@posthog.com",
+      "subject": "Closing the loop on demo pipeline",
+      "body": "Hi Jordan,\n\nI haven't heard back, so I'll close the loop for now. If planning for the enterprise launch and a January pilot is still on your list, reply with a good time and we can talk. If the timing has changed, just let me know and I'll stop following up.\n\n— The Northwind Growth team",
+      "status": "sent",
+      "delivery": "simulated",
+      "providerId": null,
+      "sentAt": "2026-12-14T23:28:55.101Z",
+      "error": null
+    }
+  ],
+  "crmInbox": [
+    {
+      "id": 1,
+      "receivedAt": "2026-12-14T23:26:32.462Z",
+      "leadId": "lead_90abd0c3c1674bfbbe53",
+      "signatureValid": true,
+      "verifyReason": null,
+      "payload": {
+        "event": "lead.qualified",
+        "version": 1,
+        "leadId": "lead_90abd0c3c1674bfbbe53",
+        "occurredAt": "2026-12-14T23:26:32.456Z",
+        "lead": {
+          "name": "Jordan Ellis",
+          "email": "jordan.ellis@posthog.com",
+          "company": "PostHog",
+          "title": "Head of Growth",
+          "website": "https://posthog.com/",
+          "source": "landing-page",
+          "message": "We are launching an enterprise tier next quarter and need outbound + paid LinkedIn to book ~40 qualified demos a month. Budget is approved; we would like to start in January. Can we talk this week?"
+        },
+        "qualification": {
+          "score": 92,
+          "tier": "hot",
+          "summary": "PostHog is a product and data platform (analytics, session replay, error tracking, feature flags, experiments, warehouse) used by 500,000+ teams, aimed at product engineers. It came out of Y Combinator W20 and offers a free tier alongside paid plans. The site shows a Demo / Talk to a human motion and a pricing page.",
+          "icpFitReasons": [
+            "B2B SaaS selling to product and engineering teams, which fits the ICP's SaaS vertical",
+            "Message describes an enterprise tier launch, which implies a sales-led motion with demos and larger deal values",
+            "Site has a Demo and Talk to a human CTA, so a sales motion exists",
+            "HubSpot and Salesforce/Pardot detected on site, showing marketing and CRM maturity",
+            "Contact is Head of Growth, a relevant decision-maker/influencer title",
+            "Company is almost certainly within or near the 10-1,000 employee range, though headcount is not stated in the evidence"
+          ],
+          "buyingSignals": [
+            "Message asks for outbound + paid LinkedIn services, which matches Northwind's offering",
+            "Target of ~40 qualified demos a month is specific and pipeline-focused",
+            "Enterprise tier launching next quarter, so a new-market/launch trigger",
+            "Says budget is approved and wants to start in January",
+            "Asked to talk this week",
+            "Corporate email on posthog.com matching the website domain",
+            "Careers page and active marketing stack (Mailchimp, Zendesk, HubSpot, Salesforce/Pardot)"
+          ],
+          "redFlags": [
+            "Product-led company with a free tier (97% of users pay $0), so the sales team may be small or the company may already handle outbound in-house",
+            "Strong brand and large user base suggest they may already have agencies or an internal growth team",
+            "Employee count not confirmed in the evidence; may exceed the 1,000 upper range",
+            "Lead's title and authority over budget are not verified beyond the message"
+          ],
+          "missingInfo": [
+            "Who owns the budget and who signs off on an agency contract",
+            "Budget amount and how it splits between outbound and paid LinkedIn",
+            "Current outbound team, SDR headcount and any existing agencies",
+            "Enterprise ICP: target titles, company sizes, regions and expected deal size",
+            "Definition of a qualified demo and current demo-to-close rates",
+            "Timeline: whether January is a hard start and what the pilot scope should be",
+            "Current tooling: CRM of record, sequencing tools and LinkedIn ad history"
+          ],
+          "nextAction": "Book a 30-minute discovery call with Jordan this week to confirm budget, enterprise ICP and the ~40 demos/month target, then propose a January outbound + LinkedIn Ads pilot."
+        },
+        "enrichment": {
+          "websiteStatus": "ok",
+          "websiteTitle": "PostHog – Your product’s context layer",
+          "techStack": [
+            "HubSpot",
+            "Salesforce / Pardot"
+          ],
+          "socialLinks": [
+            "https://x.com/james406",
+            "https://github.com/posthog/posthog"
+          ],
+          "emailProvider": "Google Workspace",
+          "emailMatchesWebsite": true
+        },
+        "approval": {
+          "decision": "edit",
+          "reviewer": "Luis",
+          "policy": "Hot lead: a human must approve before anything is sent."
+        },
+        "crmNote": "Hot lead (92): Jordan Ellis, Head of Growth, PostHog. Budget approved, wants ~40 qualified demos/mo via outbound + LinkedIn, Jan start. 3-touch sequence drafted; push discovery call this week.",
+        "followups": [
+          {
+            "touch": 1,
+            "dueAt": "2026-12-14T23:26:32.449Z",
+            "subject": "PostHog enterprise launch: outbound + LinkedIn pilot"
+          },
+          {
+            "touch": 2,
+            "dueAt": "2026-12-14T23:27:32.449Z",
+            "subject": "A quick idea for your enterprise demo funnel"
+          },
+          {
+            "touch": 3,
+            "dueAt": "2026-12-14T23:28:52.449Z",
+            "subject": "Closing the loop on demo pipeline"
+          }
+        ]
+      }
+    }
+  ],
+  "policy": {
+    "autoApprove": false,
+    "approvalRequiresToken": false
+  }
+}
