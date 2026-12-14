@@ -304,16 +304,16 @@ Measured on real runs (local server, real Claude models, December 2026):
 
 | Lead | Website | Time to approval* | Tokens in / out | Est. cost |
 |---|---|---|---|---|
-| B2B SaaS, clear intent (hot, 92) | read, 2 pages | 16.6 s | 6,889 / 1,693 | $0.0165 |
-| Agency, site returns 403 (cold, 35) | blocked, degraded | 11.5 s | 3,313 / 1,422 | $0.0110 |
-| Logistics, vague ask (warm, 68), via Docker → n8n | read | 18.8 s incl. dispatch | 6,894 / 1,939 | $0.0154 |
-| Student with Gmail, no site (cold, 2), via Docker → n8n | skipped | not timed | not captured | $0.0074 |
+| B2B SaaS, clear intent (hot, 88–92) | read, homepage + /about | 16.6 s / 21.9 s (two runs) | 6,826 / 1,642 | $0.016 |
+| Agency whose site returns 403 (cold, 35–42) | blocked, degraded gracefully | 11.5 s / 16.7 s (two runs) | 3,248 / 2,709 | $0.011 |
+| Logistics, vague ask (warm, 68), Docker image → real n8n | read | 18.8 s incl. dispatch | 6,894 / 1,939 | $0.015 |
+| Student, Gmail, no website (cold, 2) | skipped | 14.3 s | 3,026 / 2,060 | $0.008 |
 
 \* Webhook received → workflow suspended for approval (or completed, when
-auto-approved). The two model calls are about 90% of it; enrichment takes
-0.1–1.1 s, dispatch to the CRM about 50–200 ms.
+auto-approved). The two model calls are over 90% of it (Sonnet 4–14 s, Haiku
+5–10 s); enrichment takes 0.02–1.1 s and dispatch to the CRM 40–220 ms.
 
-So roughly **1–2 cents and 12–19 seconds per lead**. Costs use list prices
+So roughly **1–2 cents and 12–22 seconds of machine time per lead**. Costs use list prices
 (Sonnet 5.5 $2 / $10 and Haiku 5.5 $0.10 / $0.50 per million input / output
 tokens) and are computed per lead from the usage Mastra reports.
 
