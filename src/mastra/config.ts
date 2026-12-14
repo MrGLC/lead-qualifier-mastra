@@ -50,7 +50,7 @@ const EnvSchema = z.object({
 
   PUBLIC_DEMO: bool(false),
   ADMIN_TOKEN: z.string().optional(),
-  REPO_URL: z.string().default('https://github.com/your-org/lead-qualifier-mastra'),
+  REPO_URL: z.string().default('https://github.com/MrGLC/lead-qualifier-mastra'),
 });
 
 export type AppConfig = z.infer<typeof EnvSchema> & {
