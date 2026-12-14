@@ -1,0 +1,248 @@
+{
+  "name": "Lead Qualifier → CRM (signed webhook)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-qualifier",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "0b8c8e44-3c51-4d1e-9a5b-5a0e8f6d1a01",
+      "name": "Lead webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "c1d6a3f2-7f8e-4a43-9d4c-2f0a6b1e5c11"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Verifies the lead-qualifier webhook signature (HMAC-SHA256).\n// Requires on the n8n instance:\n//   NODE_FUNCTION_ALLOW_BUILTIN=crypto\n//   LEAD_WEBHOOK_SECRET=<same value as CRM_WEBHOOK_SECRET in the app>\n//   N8N_BLOCK_ENV_ACCESS_IN_NODE=false   (so $env is readable)\nconst crypto = require('crypto');\n\nconst item = $input.first();\nconst headers = item.json.headers || {};\nconst signature = String(headers['x-signature'] || '');\nconst timestamp = String(headers['x-signature-timestamp'] || '');\n\n// Prefer the exact bytes that were signed (Webhook node option \"Raw Body\" = on).\nlet rawBody;\ntry {\n  rawBody = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');\n} catch (e) {\n  // Fallback: the sender uses compact JSON.stringify, which round-trips exactly.\n  rawBody = JSON.stringify(item.json.body);\n}\n\nconst fail = (reason) => [{ json: { valid: false, reason } }];\nif (!signature || !/^\\d+$/.test(timestamp)) return fail('missing signature headers');\nif (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return fail('timestamp outside 5 minute window');\n\nconst expected = 'sha256=' + crypto\n  .createHmac('sha256', $env.LEAD_WEBHOOK_SECRET)\n  .update(timestamp + '.' + rawBody, 'utf8')\n  .digest('hex');\nconst a = Buffer.from(signature);\nconst b = Buffer.from(expected);\nif (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return fail('signature mismatch');\n\nreturn [{ json: { valid: true, payload: JSON.parse(rawBody) } }];"
+      },
+      "id": "0b8c8e44-3c51-4d1e-9a5b-5a0e8f6d1a02",
+      "name": "Verify signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "6f1d1c3a-6a0b-4a5b-8a7e-1c2d3e4f5a60",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0b8c8e44-3c51-4d1e-9a5b-5a0e8f6d1a03",
+      "name": "Signature valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0-5e1f-4c2b-9d3e-8f7a6b5c4d3e",
+              "name": "external_id",
+              "value": "={{ $json.payload.leadId }}",
+              "type": "string"
+            },
+            {
+              "id": "a1-5e1f-4c2b-9d3e-8f7a6b5c4d3e",
+              "name": "event",
+              "value": "={{ $json.payload.event }}",
+              "type": "string"
+            },
+            {
+              "id": "a2-5e1f-4c2b-9d3e-8f7a6b5c4d3e",
+              "name": "full_name",
+              "value": "={{ $json.payload.lead.name }}",
+              "type": "string"
+            },
+            {
+              "id": "a3-5e1f-4c2b-9d3e-8f7a6b5c4d3e",
+              "name": "email",
+              "value": "={{ $json.payload.lead.email }}",
+              "type": "string"
+            },
+            {
+              "id": "a4-5e1f-4c2b-9d3e-8f7a6b5c4d3e",
+              "name": "company",
+              "value": "={{ $json.payload.lead.company }}",
+              "type": "string"
+            },
+            {
+              "id": "a5-5e1f-4c2b-9d3e-8f7a6b5c4d3e",
+              "name": "website",
+              "value": "={{ $json.payload.lead.website }}",
+              "type": "string"
+            },
+            {
+              "id": "a6-5e1f-4c2b-9d3e-8f7a6b5c4d3e",
+              "name": "lead_score",
+              "value": "={{ $json.payload.qualification.score }}",
+              "type": "number"
+            },
+            {
+              "id": "a7-5e1f-4c2b-9d3e-8f7a6b5c4d3e",
+              "name": "lead_tier",
+              "value": "={{ $json.payload.qualification.tier }}",
+              "type": "string"
+            },
+            {
+              "id": "a8-5e1f-4c2b-9d3e-8f7a6b5c4d3e",
+              "name": "next_action",
+              "value": "={{ $json.payload.qualification.nextAction }}",
+              "type": "string"
+            },
+            {
+              "id": "a9-5e1f-4c2b-9d3e-8f7a6b5c4d3e",
+              "name": "crm_note",
+              "value": "={{ $json.payload.crmNote }}",
+              "type": "string"
+            },
+            {
+              "id": "a10-5e1f-4c2b-9d3e-8f7a6b5c4d3e",
+              "name": "first_followup_due",
+              "value": "={{ $json.payload.followups[0]?.dueAt ?? null }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0b8c8e44-3c51-4d1e-9a5b-5a0e8f6d1a04",
+      "name": "Map to CRM fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        -100
+      ],
+      "notes": "Replace the next node with your CRM (HubSpot, Pipedrive, Salesforce, Airtable...) using these fields."
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ received: true, crmRecordId: $json.external_id }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "0b8c8e44-3c51-4d1e-9a5b-5a0e8f6d1a05",
+      "name": "Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ received: false, error: $json.reason }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "0b8c8e44-3c51-4d1e-9a5b-5a0e8f6d1a06",
+      "name": "Respond 401",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        120
+      ]
+    }
+  ],
+  "connections": {
+    "Lead webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "node": "Signature valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Signature valid?": {
+      "main": [
+        [
+          {
+            "node": "Map to CRM fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 401",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map to CRM fields": {
+      "main": [
+        [
+          {
+            "node": "Respond 200",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
