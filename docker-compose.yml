@@ -1,0 +1,42 @@
+# Public deployment: the app is only reachable through Caddy, which terminates
+# TLS (automatic HTTPS for $DOMAIN) and proxies the app routes only.
+#
+#   cp .env.example .env   # fill ANTHROPIC_API_KEY, DOMAIN, secrets
+#   docker compose up -d --build
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      PUBLIC_DEMO: "true"         # closes Mastra's /api/* unless ADMIN_TOKEN is sent
+      TRUST_PROXY: "true"         # client IP from Caddy's X-Forwarded-For (rate limiting)
+      MASTRA_HOST: 0.0.0.0
+      PORT: "4111"
+      DATA_DIR: /data
+      PUBLIC_BASE_URL: https://${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - lead-data:/data
+    expose:
+      - "4111"                    # internal network only, never published
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    depends_on:
+      - app
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+
+volumes:
+  lead-data:
+  caddy-data:
+  caddy-config:

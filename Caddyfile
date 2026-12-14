@@ -1,0 +1,34 @@
+# Automatic HTTPS for {$DOMAIN}. Only the demo's own routes are proxied:
+# Mastra's built-in /api/* (agents, workflows, tools) and the internal
+# /crm/inbox are never reachable from the internet through this file.
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	@app path / /assets/* /healthz /leads /leads/* /webhooks/lead
+	handle @app {
+		reverse_proxy app:4111
+	}
+
+	# Optional: expose Mastra's REST API for Studio behind basic auth.
+	# 1) set ADMIN_TOKEN in .env and build with `mastra build --studio` if you
+	#    also want the Studio UI, 2) generate a hash with
+	#    `docker compose exec caddy caddy hash-password`, 3) uncomment:
+	#
+	# handle /api/* {
+	# 	basic_auth {
+	# 		admin <bcrypt-hash>
+	# 	}
+	# 	reverse_proxy app:4111 {
+	# 		header_up Authorization "Bearer {$ADMIN_TOKEN}"
+	# 	}
+	# }
+
+	handle {
+		respond "Not found" 404
+	}
+}

@@ -1,0 +1,11 @@
+node_modules
+.mastra
+data
+.env
+.env.*
+!.env.example
+.git
+coverage
+docs
+tests
+integrations
