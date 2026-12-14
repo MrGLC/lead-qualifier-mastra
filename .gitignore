@@ -1,0 +1,16 @@
+node_modules
+dist
+.mastra
+coverage
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Runtime data (LibSQL databases)
+data/
+*.db
+*.db-*
+*.duckdb
+*.duckdb.wal
